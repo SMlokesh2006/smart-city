@@ -121,8 +121,13 @@ scene.add(rim);
 
 // ── ORBIT CONTROLS (inline) ──────────────────────────────────────
 let isDragging = false, prevMouse = {{x:0,y:0}};
-let spherical = {{r:camera.position.length(), theta:Math.atan2(camera.position.x-GRID_W/2, camera.position.z-GRID_H/2), phi:Math.acos(camera.position.y/camera.position.length())}};
 const target = new THREE.Vector3(GRID_W/2, 1, GRID_H/2);
+const dist = camera.position.distanceTo(target);
+let spherical = {{
+  r: dist, 
+  theta: Math.atan2(camera.position.x - target.x, camera.position.z - target.z), 
+  phi: Math.acos((camera.position.y - target.y) / dist)
+}};
 
 function updateCamera() {{
   camera.position.x = target.x + spherical.r * Math.sin(spherical.phi) * Math.sin(spherical.theta);
@@ -143,9 +148,10 @@ renderer.domElement.addEventListener('mousemove', e => {{
   updateCamera();
 }});
 renderer.domElement.addEventListener('wheel', e => {{
-  spherical.r = Math.max(5, Math.min(60, spherical.r + e.deltaY*0.03));
+  e.preventDefault();
+  spherical.r = Math.max(5, Math.min(100, spherical.r + e.deltaY*0.03));
   updateCamera();
-}}, {{passive:true}});
+}}, {{passive:false}});
 updateCamera();
 
 // ── HEAT → COLOR ──────────────────────────────────────────────────

@@ -45,6 +45,9 @@ st.markdown("""
 .stApp {
     background: linear-gradient(145deg, #080b1a 0%, #0d1231 40%, #151c44 70%, #0a0f2e 100%);
 }
+header[data-testid="stHeader"] {
+    background: transparent !important;
+}
 section[data-testid="stSidebar"] {
     background: linear-gradient(180deg, #0c1029 0%, #111738 100%);
     border-right: 1px solid rgba(99,102,241,0.15);
